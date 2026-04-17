@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBE PRIVÉ | Global Luxury Sourcing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Syncopate:wght@400;700&family=Montserrat:wght@100;400;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --navy: #001221;
+            --black: #020202;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        body { background: var(--black); color: #fff; font-family: 'Montserrat', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+
+        #cursor {
+            width: 20px; height: 20px; border: 1px solid var(--gold); border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.1s;
+        }
+
+        /* --- SECTION 1: MAP --- */
+        #map-vibe {
+            height: 100vh; position: relative; overflow: hidden;
+            background: #000; display: flex; align-items: center; justify-content: center;
+        }
+
+        .map-bg {
+            position: absolute; width: 100%; height: 100%; opacity: 0.25;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg') center/cover;
+            filter: invert(1) contrast(2);
+        }
+
+        .grid-lines {
+            position: absolute; width: 100%; height: 100%;
+            background-image: linear-gradient(var(--glass) 1px, transparent 1px), linear-gradient(90deg, var(--glass) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* LIGHTNING FAST SHIPS (1.5s) */
+        .fleet-container { position: absolute; width: 100%; height: 100%; }
+        .unit { position: absolute; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+        .unit .shirt { font-size: 1.5rem; filter: drop-shadow(0 0 10px var(--gold)); }
+        .unit .ship { font-size: 2.5rem; margin-top: -10px; }
+
+        .usa { top: 20%; left: 5%; animation: globalFlow 1.5s forwards 0.1s; }
+        .uk { top: 15%; left: 35%; animation: globalFlow 1.5s forwards 0.2s; }
+        .italy { top: 30%; left: 45%; animation: globalFlow 1.5s forwards 0.3s; }
+        .france { top: 25%; left: 40%; animation: globalFlow 1.5s forwards 0.4s; }
+        .egypt { top: 50%; left: 48%; animation: globalFlow 1.5s forwards 0.5s; }
+
+        @keyframes globalFlow {
+            0% { transform: scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { top: 60%; left: 78%; transform: scale(1.2); opacity: 0; }
+        }
+
+        .target-ping {
+            position: absolute; top: 60%; left: 78%; width: 50px; height: 50px;
+            border: 2px solid var(--gold); border-radius: 50%; animation: ping 1s infinite;
+        }
+
+        .header-text { z-index: 10; text-align: center; }
+        .header-text h1 { font-family: 'Syncopate', sans-serif; font-size: clamp(1.2rem, 4vw, 3.5rem); letter-spacing: 15px; color: var(--gold); text-transform: uppercase; }
+
+        /* --- SECTION 2: PRODUCT --- */
+        #product-vibe {
+            height: 100vh; background: #fff; color: var(--navy);
+            display: flex; align-items: center; justify-content: space-around; padding: 0 8%;
+        }
+
+        .shirt-display { position: relative; width: 380px; }
+        .shirt-display img { width: 100%; filter: drop-shadow(0 40px 60px rgba(0,0,0,0.3)); border-radius: 8px; }
+
+        .marker {
+            position: absolute; background: var(--navy); color: var(--gold);
+            padding: 8px 15px; font-size: 10px; font-weight: 900; letter-spacing: 2px;
+            border: 1px solid var(--gold); animation: float 3s ease-in-out infinite;
+        }
+        .m-logo { top: 10%; right: -10px; }
+        .m-fabric { bottom: 15%; left: -30px; }
+        .m-stitch { top: 40%; left: -20px; }
+
+        .price-hero { font-size: 2.8rem; font-weight: 900; border-bottom: 5px solid var(--gold); display: inline-block; }
+
+        /* --- SECTION 3: VAULT --- */
+        #vault-vibe {
+            height: 100vh; background: var(--navy); display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+
+        .mechanical-vault {
+            width: 260px; height: 260px; border: 8px solid #222; background: #000;
+            border-radius: 20px; position: relative; cursor: pointer;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .dial {
+            width: 90px; height: 90px; border: 6px double var(--gold); border-radius: 50%;
+            margin-bottom: 20px; transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative;
+        }
+        .dial::after { content: ''; position: absolute; width: 50%; height: 4px; background: var(--gold); top: 50%; left: 50%; transform-origin: left; }
+
+        #reward-box { display: none; text-align: center; animation: reveal 0.6s forwards; }
+        .final-amt { font-size: 5rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 25px rgba(212,175,55,0.5); }
+
+        /* ANIMATIONS */
+        @keyframes ping { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes reveal { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            #product-vibe { flex-direction: column; text-align: center; padding: 20px; }
+            .shirt-display { width: 250px; margin-bottom: 20px; }
+            .marker { position: relative; top: 0!important; left: 0!important; margin: 3px auto; display: inline-block; font-size: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <section id="map-vibe">
+        <div class="map-bg"></div>
+        <div class="grid-lines"></div>
+        <div class="fleet-container">
+            <div class="unit usa"><span class="shirt">👔</span><span class="ship">🚢</span></div>
+            <div class="unit uk"><span class="shirt">👔</span><span class="ship">🚢</span></div>
+            <div class="unit italy"><span class="shirt">👔</span><span class="ship">🚢</span></div>
+            <div class="unit france"><span class="shirt">👔</span><span class="ship">🚢</span></div>
+            <div class="unit egypt"><span class="shirt">👔</span><span class="ship">🚢</span></div>
+        </div>
+        <div class="target-ping"></div>
+        <div class="header-text">
+            <h1>Vibe Privé</h1>
+            <p style="letter-spacing: 10px; opacity: 0.5; margin-top: 10px; font-size: 0.7rem;">ELITE SOURCING</p>
+        </div>
+    </section>
+
+    <section id="product-vibe">
+        <div class="shirt-display">
+            <div class="marker m-logo">RALPH LAUREN PONY</div>
+            <div class="marker m-fabric">100% SUPIMA COTTON</div>
+            <div class="marker m-stitch">ELITE HAND-STITCH</div>
+            <img src="https://images.unsplash.com/photo-1594932224491-fa74466c986c?q=80&w=1000" alt="Ralph Lauren Shirt">
+        </div>
+        <div class="product-details">
+            <h2 style="font-family: 'Cinzel Decorative'; font-size: 2.2rem; margin-bottom: 10px;">The Masterpiece</h2>
+            <p style="max-width: 380px; line-height: 1.6; margin-bottom: 20px; font-weight: 300; opacity: 0.8; font-size: 0.85rem;">
+                Authentic luxury directly from global fashion capitals. Premium quality, now landing in Bangladesh.
+            </p>
+            <div class="price-hero">499 TK</div>
+        </div>
+    </section>
+
+    <section id="vault-vibe">
+        <h2 style="font-family: 'Syncopate'; color: var(--gold); letter-spacing: 8px; margin-bottom: 30px; font-size: 0.8rem;">UNVEIL YOUR PRICE</h2>
+        <div class="mechanical-vault" id="v-box" onclick="unlockVault()">
+            <div class="dial" id="v-dial"></div>
+            <p style="color: var(--gold); font-weight: 900; letter-spacing: 3px; font-size: 0.55rem;">TAP TO UNLOCK</p>
+        </div>
+        <div id="reward-box">
+            <h3 style="font-family: 'Cinzel Decorative'; font-size: 1.6rem; color: #fff;">EXCLUSIVE PRICE</h3>
+            <div style="text-decoration: line-through; opacity: 0.4; font-size: 1.3rem; margin-top: 5px;">499 TK</div>
+            <div class="final-amt" id="final-price"></div>
+            <p id="disc-info" style="color: var(--gold); font-weight: bold; letter-spacing: 3px; font-size: 0.75rem;"></p>
+        </div>
+    </section>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // --- LIGHTNING FAST AUTO-SCROLL (Total ~3.5s) ---
+        setTimeout(() => {
+            window.scrollTo({
+                top: document.getElementById('product-vibe').offsetTop,
+                behavior: 'smooth'
+            });
+        }, 1500); 
+
+        setTimeout(() => {
+            window.scrollTo({
+                top: document.getElementById('vault-vibe').offsetTop,
+                behavior: 'smooth'
+            });
+        }, 3500); 
+
+        function unlockVault() {
+            const dial = document.getElementById('v-dial');
+            const box = document.getElementById('v-box');
+            const reward = document.getElementById('reward-box');
+            dial.style.transform = "rotate(720deg)";
+            box.style.borderColor = "#fff";
+            
+            setTimeout(() => {
+                box.style.display = 'none';
+                reward.style.display = 'block';
+                
+                // --- DISCOUNT LOGIC (1% - 14%) ---
+                const base = 499;
+                // Generates a random number between 1 and 14
+                const luck = Math.floor(Math.random() * 14) + 1;
+                const final = Math.floor(base - (base * luck / 100));
+                
+                document.getElementById('final-price').innerText = final + " TK";
+                document.getElementById('disc-info').innerText = luck + "% PRIVÉ DISCOUNT APPLIED";
+            }, 800); 
+        }
+    </script>
+</body>
+</html>
